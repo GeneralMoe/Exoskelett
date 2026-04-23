@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Werte Rechner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="layout-container">
+        
+        <section class="formular-bereich">
+            <h2>Einstellungen ermitteln</h2>
+
+            <label for="groesse">Größe in cm:</label>
+            <input type="number" id="groesse" placeholder="z.B. 175">
+
+            <label>biologisches Geschlecht:</label>
+            <div class="shape-container" role="radiogroup" aria-labelledby="geschlecht-label">
+                <div class="shape-option selected" id="opt-m" role="radio" aria-checked="true" tabindex="0">
+                    <span>Männlich (m)</span>
+                </div>
+                <div class="shape-option" id="opt-w" role="radio" aria-checked="false" tabindex="0">
+                    <span>Weiblich (w)</span>
+                </div>
+            </div>
+            <input type="hidden" id="geschlecht" value="m">
+
+            <label>Körperform:</label>
+            <div class="shape-container" role="radiogroup" aria-labelledby="form-label">
+                <div class="shape-option selected" id="opt-ektomorph" role="radio" aria-checked="true" tabindex="0">
+                    <img src="Ektomorph.png" alt="Ektomorph" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CaWxkPC90ZXh0Pjwvc3ZnPg=='">
+                    <span>Ektomorph</span>
+                </div>
+                <div class="shape-option" id="opt-mesomorph" role="radio" aria-checked="false" tabindex="0">
+                    <img src="Mesomorph.png" alt="Mesomorph" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5CaWxkPC90ZXh0Pjwvc3ZnPg=='">
+                    <span>Mesomorph</span>
+                </div>
+                <div class="shape-option" id="opt-endomorph" role="radio" aria-checked="false" tabindex="0">
+                    <img src="Endomorph.png" alt="Endomorph" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNjb3I9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QsW5sPC90ZXh0Pjwvc3ZnPg=='">
+                    <span>Endomorph</span>
+                </div>
+            </div>
+            <input type="hidden" id="form" value="ektomorph">
+
+            <label for="alter">Altersgruppe:</label>
+            <select id="alter" aria-label="Altersgruppe auswählen">
+                <option value="unter 18">unter 18</option>
+                <option value="18-25">18-25</option>
+                <option value="26-35">26-35</option>
+                <option value="36-45">36-45</option>
+                <option value="46-55">46-55</option>
+                <option value="56-65">56-65</option>
+                <option value="66-75">66-75</option>
+                <option value="76-85">76-85</option>
+                <option value="86-95">86-95</option>
+            </select>
+
+            <div class="button-reihe">
+                <button class="btn-calc" type="button">Berechnen & Speichern</button>
+                <button class="btn-reset" type="button">Neue Messung</button>
+            </div>
+            
+            <div id="erfolgsMeldung" role="alert" aria-live="polite">Erfolgreich gespeichert!</div>
+
+            <div id="ergebnis" role="region">Die Werte erscheinen hier.</div>
+        </section>
+
+        <aside class="button-bereich">
+            <button class="btn-list" type="button">Gesammelte Liste anzeigen</button>
+            <button class="btn-download" type="button">Als CSV herunterladen</button>
+            <button class="btn-clear" type="button">Speicher leeren</button>
+            
+            <div style="margin-top: 30px;">
+                <button class="btn-korrektur" type="button">Korrektur (letzter Eintrag)</button>
+            </div>
+        </aside>
+
+    </main>
+    
+    <section id="listenAnsicht" role="region"></section>
+
+    <!-- Modal für Korrektur -->
+    <div id="korrekturModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Korrektur des letzten Eintrags</h3>
+            <p>Was hast du beim letzten Eintrag geändert? (z.B. 'Armlänge auf 4')</p>
+            <input type="text" id="korrekturInput" placeholder="Korrektur eingeben">
+            <button onclick="submitKorrektur()">Speichern</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
